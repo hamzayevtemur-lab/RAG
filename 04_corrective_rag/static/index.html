@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Type 4: Corrective RAG (CRAG) & Self-RAG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation Header -->
+    <header class="top-nav">
+      <div class="nav-brand">
+        <div class="brand-badge">TYPE 4</div>
+        <div class="brand-title">
+          <h1>Corrective RAG & Self-RAG</h1>
+          <span class="subtitle">Document Grader &bull; Query Rewriter &bull; Knowledge Refiner &bull; Faithfulness Auditor</span>
+        </div>
+      </div>
+      <div class="nav-meta" id="system-stats">
+        <span class="meta-pill emerald"><span class="engine-dot green"></span> Grader: Active</span>
+        <span class="meta-pill blue"><span class="engine-dot blue"></span> Rewriter: Ready</span>
+        <span class="meta-pill purple"><span class="engine-dot purple"></span> Auditor: Self-RAG</span>
+        <span class="meta-pill amber" id="stat-chunks"><span class="engine-dot amber"></span> 216 Chunks</span>
+      </div>
+    </header>
+
+    <!-- Main Chat Feed -->
+    <main class="chat-main">
+      <div class="chat-messages" id="chat-messages">
+        <!-- Welcome Card -->
+        <div class="message assistant welcome-card">
+          <div class="message-header">
+            <span class="role-badge">Self-Correcting Architecture Online</span>
+            <span class="time-label">Zero-Trust Retrieval Pipeline</span>
+          </div>
+          <div class="message-content">
+            <h3>Welcome to Corrective RAG (CRAG) & Self-RAG</h3>
+            <p>
+              Standard RAG blindly trusts whatever vector search retrieves. <strong>Corrective RAG</strong> treats retrieval with 
+              <strong>zero trust</strong>: candidate documents are rigorously graded, failing queries are automatically reformulated, 
+              noise is stripped, and the final response is audited for hallucinations before delivery.
+            </p>
+            
+            <div class="crag-pipeline-grid">
+              <div class="crag-step-card step-grade">
+                <div class="step-num">01</div>
+                <strong>Document Grader</strong>
+                <p>Grades every chunk as RELEVANT or IRRELEVANT. Rejects distracting noise.</p>
+              </div>
+              <div class="crag-step-card step-rewrite">
+                <div class="step-num">02</div>
+                <strong>Query Rewriter</strong>
+                <p>If retrieval fails or is ambiguous, rewrites the query for a secondary search cycle.</p>
+              </div>
+              <div class="crag-step-card step-refine">
+                <div class="step-num">03</div>
+                <strong>Knowledge Refiner</strong>
+                <p>Extracts only factual sentences from valid chunks, filtering out conversational filler.</p>
+              </div>
+              <div class="crag-step-card step-audit">
+                <div class="step-num">04</div>
+                <strong>Faithfulness Auditor</strong>
+                <p>Scores output from 0% to 100% against evidence to guarantee zero hallucination.</p>
+              </div>
+            </div>
+
+            <div class="suggested-queries">
+              <span class="suggest-label">Test the Self-Correction Behaviors:</span>
+              <div class="chips-container">
+                <button class="query-chip chip-clean" data-query="What are the technical memory specifications of the NVIDIA H200 SXM5, and how much bandwidth does it deliver?">🎯 High Confidence: H200 Specs</button>
+                <button class="query-chip chip-refine" data-query="What specific business risks does NVIDIA face regarding customer concentration and hyperscaler internal ASICs?">📄 Knowledge Refinement: SEC Risk Factors</button>
+                <button class="query-chip chip-rewrite" data-query="Tell me about the big chip packaging squeeze and what they paid TSMC to fix it.">🔄 Triggers Query Rewriter: Colloquial Prompt</button>
+                <button class="query-chip chip-guard" data-query="What was the total unit sales and revenue for Apple Vision Pro in Q1 2024?">🛡️ Out-of-Domain: Refusal Guardrail</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Input Dock -->
+    <footer class="input-dock">
+      <form id="query-form" class="input-form">
+        <div class="input-wrapper">
+          <input 
+            type="text" 
+            id="query-input" 
+            placeholder="Ask a technical, financial, or challenging test question..." 
+            autocomplete="off"
+            required
+          />
+          <button type="submit" id="send-btn" class="send-button">
+            <span class="btn-text">Audit & Answer</span>
+            <svg class="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m22 2-7 20-4-9-9-4Z"/>
+              <path d="M22 2 11 13"/>
+            </svg>
+          </button>
+        </div>
+        <div class="input-options">
+          <span class="pipeline-spec">Pipeline: <strong>CRAG + Self-RAG</strong> &bull; Grader: <strong>Dual-Stage</strong> &bull; Auditor: <strong>Faithfulness Check</strong> &bull; Port: <strong>8003</strong></span>
+        </div>
+      </form>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
