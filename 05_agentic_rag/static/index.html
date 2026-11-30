@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Type 5: Agentic Multi-Hop RAG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation Header -->
+    <header class="top-nav">
+      <div class="nav-brand">
+        <div class="brand-badge">TYPE 5</div>
+        <div class="brand-title">
+          <h1>Agentic Multi-Hop RAG</h1>
+          <span class="subtitle">Autonomous ReAct Agent &bull; SQL Tool &bull; Vector Search &bull; GraphRAG &bull; Python Calculator</span>
+        </div>
+      </div>
+      <div class="nav-meta" id="system-stats">
+        <span class="meta-pill sql"><span class="engine-dot amber"></span> SQL Engine</span>
+        <span class="meta-pill vector"><span class="engine-dot blue"></span> Vector Store</span>
+        <span class="meta-pill graph"><span class="engine-dot green"></span> Knowledge Graph</span>
+        <span class="meta-pill calc"><span class="engine-dot purple"></span> Calculator</span>
+      </div>
+    </header>
+
+    <!-- Main Chat Feed -->
+    <main class="chat-main">
+      <div class="chat-messages" id="chat-messages">
+        <!-- Welcome Card -->
+        <div class="message assistant welcome-card">
+          <div class="message-header">
+            <span class="role-badge">Autonomous ReAct Core Active</span>
+            <span class="time-label">Dynamic Tool Selection & Working Memory</span>
+          </div>
+          <div class="message-content">
+            <h3>Welcome to Agentic Multi-Hop RAG (Type 5)</h3>
+            <p>
+              In traditional RAG, systems follow a fixed, single-step path. <strong>Agentic RAG</strong> transforms the LLM into an 
+              <strong>autonomous decision-maker</strong>: it formulates internal thoughts, chooses tools dynamically across multiple 
+              reasoning hops, performs exact math, and reconciles facts across heterogeneous databases before answering.
+            </p>
+            
+            <div class="tools-grid">
+              <div class="tool-card tool-sql">
+                <span class="tool-tag tag-sql">DATABASE TOOL</span>
+                <strong>sql_database_query</strong>
+                <p>Executes deterministic SQLite queries on SEC 10-K financial tables.</p>
+              </div>
+              <div class="tool-card tool-vector">
+                <span class="tool-tag tag-vector">NARRATIVE TOOL</span>
+                <strong>vector_search</strong>
+                <p>Retrieves risk disclosures, CEO remarks, and CUDA architecture text.</p>
+              </div>
+              <div class="tool-card tool-graph">
+                <span class="tool-tag tag-graph">RELATIONAL TOOL</span>
+                <strong>graph_search</strong>
+                <p>Traverses multi-hop supply chain connections, foundries, and OEM partners.</p>
+              </div>
+              <div class="tool-card tool-calc">
+                <span class="tool-tag tag-calc">COMPUTE TOOL</span>
+                <strong>calculator</strong>
+                <p>Executes exact Python arithmetic for percentages, growth, and margins.</p>
+              </div>
+            </div>
+
+            <div class="suggested-queries">
+              <span class="suggest-label">Test Multi-Hop Reasoning Across Tools:</span>
+              <div class="chips-container">
+                <button class="query-chip chip-multihop" data-query="How much did Jensen Huang's total compensation represent as a percentage of NVIDIA's automotive revenue in FY2024, and which automotive OEM is deploying centralized DRIVE Thor computers?">⚡ SQL + Math + Graph: CEO Pay vs Auto & OEM</button>
+                <button class="query-chip chip-sql" data-query="What was the FY2024 revenue for the Data Center market, and what specific customer concentration risks does NVIDIA disclose in its SEC filing?">📊 SQL + Vector: Data Center Revenue & Risk Factors</button>
+                <button class="query-chip chip-graph" data-query="Which memory suppliers provide HBM3e for the H200 GPU, and what export restrictions did the US government impose in October 2023 regarding shipping chips to China?">🌐 Graph + Vector: HBM Suppliers & US Export Controls</button>
+                <button class="query-chip chip-calc" data-query="What was the total revenue across all 4 specialized markets in FY2024, and what percentage of that total came from Gaming?">💰 SQL + Math: 4-Market Sum & Gaming Share</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Input Dock -->
+    <footer class="input-dock">
+      <form id="query-form" class="input-form">
+        <div class="input-wrapper">
+          <input 
+            type="text" 
+            id="query-input" 
+            placeholder="Ask a multi-hop financial, supply chain, or architectural question..." 
+            autocomplete="off"
+            required
+          />
+          <button type="submit" id="send-btn" class="send-button">
+            <span class="btn-text">Reason & Act</span>
+            <svg class="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m22 2-7 20-4-9-9-4Z"/>
+              <path d="M22 2 11 13"/>
+            </svg>
+          </button>
+        </div>
+        <div class="input-options">
+          <span class="pipeline-spec">Architecture: <strong>ReAct Multi-Hop</strong> &bull; Tools: <strong>SQL, Vector, Graph, Calculator</strong> &bull; Port: <strong>8004</strong></span>
+        </div>
+      </form>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
